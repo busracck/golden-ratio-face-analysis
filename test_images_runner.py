@@ -40,20 +40,18 @@ def run_test_images():
             continue
 
 
-        # 🔹 Rule score
+       
         rule_result = scorer.score(ratios)
         rule_score = rule_result["score"]
 
-        # 🔹 ML score
+        
         ml_score = predictor.predict(ratios)
 
-        # 🔹 Final score
+        
         final_score = round(0.7 * rule_score + 0.3 * ml_score, 1)
 
-        # Dataset'e SADECE rule score yazıyoruz (doğru olan bu)
         log_to_dataset(ratios, rule_score)
 
-        # 🔹 Karşılaştırmalı çıktı
         print(f"\n{file}")
         print(f"  Rule  : {rule_score}")
         print(f"  ML    : {ml_score}")
