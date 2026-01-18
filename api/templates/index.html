@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Golden Ratio Face</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Golden Ratio Face Analysis</h1>
+
+    <input type="file" id="imageInput">
+    <button onclick="analyze()">Analiz Et</button>
+
+    <div id="result" class="result"></div>
+</div>
+
+<script>
+async function analyze() {
+    const input = document.getElementById("imageInput");
+    if (!input.files.length) {
+        alert("Lütfen bir fotoğraf seç");
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append("file", input.files[0]);
+
+    const res = await fetch("/analyze", {
+        method: "POST",
+        body: formData
+    });
+
+    const data = await res.json();
+
+    if (data.error) {
+        document.getElementById("result").innerHTML = data.error;
+        return;
+    }
+
+    document.getElementById("result").innerHTML = `
+        <p><b>Rule Score:</b> ${data.rule_score}</p>
+        <p><b>ML Score:</b> ${data.ml_score}</p>
+        <p><b>Final Score:</b> ${data.final_score}</p>
+        <p><b>Yorum:</b> ${data.comment}</p>
+    `;
+}
+</script>
+
+</body>
+</html>

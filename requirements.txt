@@ -1,0 +1,3 @@
+## Data Folder
+This folder is reserved for optional offline testing or future ML training.
+Currently not used in real-time camera mode.
